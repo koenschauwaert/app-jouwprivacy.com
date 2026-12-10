@@ -117,14 +117,19 @@ function AccountForm({ initial, onSaved }: { initial: Account; onSaved: () => vo
           value={draft.personal.lastName}
           onChangeText={(v) => setPersonal('lastName', v)}
         />
-        <ReadOrEdit
-          editing={editing}
-          label={t('account.email')}
-          value={draft.personal.email}
-          onChangeText={(v) => setPersonal('email', v)}
-          keyboardType="email-address"
-          maxLength={254}
-        />
+        {/* The address is the login and changes only on the website, with a
+            code mailed to the new address. Here it is shown, never edited. */}
+        <View style={styles.field}>
+          <Text variant="caption" tone="faint">
+            {t('account.email')}
+          </Text>
+          <Text>{draft.personal.email}</Text>
+          {editing ? (
+            <Text variant="caption" tone="faint">
+              {t('account.emailOnWebsite')}
+            </Text>
+          ) : null}
+        </View>
       </GlassCard>
 
       <GlassCard>
