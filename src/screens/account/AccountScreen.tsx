@@ -222,6 +222,15 @@ function AccountForm({ initial, onSaved }: { initial: Account; onSaved: () => vo
       )}
       {twoFactorNotice && <Text tone="success">{twoFactorNotice}</Text>}
 
+      {/* Deleting the account happens on the website, after the step-up
+          there; the app only says where (Koen, 2026-12-15). */}
+      <GlassCard variant="subtle">
+        <Text variant="heading">{t('account.deleteTitle')}</Text>
+        <Text variant="caption" tone="muted">
+          {t('account.deleteOnWebsite')}
+        </Text>
+      </GlassCard>
+
       <TwoFactorConfirmSheet
         visible={show2fa}
         onClose={() => setShow2fa(false)}
