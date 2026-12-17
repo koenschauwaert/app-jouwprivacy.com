@@ -67,6 +67,21 @@ describe('TwoFactorScreen (recovery-code fallback)', () => {
     );
   });
 
+  it('says it when wrong codes blocked the login for an hour', async () => {
+    jest.spyOn(api, 'verifyTwoFactor').mockRejectedValue(new ApiClientError('LOGIN_LOCKED', 'x'));
+    renderScreen();
+    fireEvent.press(screen.getByText('Use a recovery code'));
+    fireEvent.changeText(screen.UNSAFE_getByType(TextInput), 'ZZZZZ-ZZZZZ');
+
+    await act(async () => {
+      fireEvent.press(screen.getByText('Verify'));
+    });
+
+    await waitFor(() =>
+      expect(screen.getByText(/Too many failed attempts\. You can try again in an hour/)).toBeTruthy(),
+    );
+  });
+
   it('keeps Verify disabled until the recovery code is complete', () => {
     const spy = jest.spyOn(api, 'verifyTwoFactor');
     renderScreen();

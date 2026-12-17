@@ -6,6 +6,7 @@ import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-
 import { LoginScreen } from '@/screens/auth/LoginScreen';
 import { I18nProvider } from '@/i18n/I18nProvider';
 import { api } from '@/api';
+import { ApiClientError } from '@/api/ApiError';
 
 /**
  * Login branches on the discriminated LoginResponse: an account WITH 2FA is
@@ -65,5 +66,19 @@ describe('LoginScreen (2FA branching)', () => {
 
     await waitFor(() => expect(mockCompleteLogin).toHaveBeenCalledWith(session));
     expect(onTwoFactorRequired).not.toHaveBeenCalled();
+  });
+
+  it('says it when the login is blocked for an hour', async () => {
+    jest.spyOn(api, 'login').mockRejectedValue(new ApiClientError('LOGIN_LOCKED', 'x'));
+    renderScreen(jest.fn());
+
+    fillCredentials();
+    await act(async () => {
+      fireEvent.press(screen.getByText('Log in'));
+    });
+
+    await waitFor(() =>
+      expect(screen.getByText(/Too many failed attempts\. You can try again in an hour/)).toBeTruthy(),
+    );
   });
 });

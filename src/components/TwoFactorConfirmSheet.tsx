@@ -2,11 +2,12 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { StyleSheet } from 'react-native';
 
-import { api, isApiClientError } from '@/api';
+import { api } from '@/api';
 import { ConfirmAction } from '@/api/contract';
 import { useI18n } from '@/i18n/I18nProvider';
 import { SUCCESS_FLASH_MS } from '@/theme';
 import { TOTP_LENGTH } from '@/navigation/types';
+import { refusalMessage } from '@/utils/refusalMessage';
 import { BottomSheet } from './BottomSheet';
 import { Button } from './Button';
 import { CodeInput } from './CodeInput';
@@ -81,9 +82,7 @@ export function TwoFactorConfirmSheet({
         reset();
       }, SUCCESS_FLASH_MS);
     } catch (e) {
-      setError(
-        isApiClientError(e) && e.code === 'MFA_INVALID' ? invalidLabel : t('errors.generic'),
-      );
+      setError(refusalMessage(e, t, 'MFA_INVALID', invalidLabel));
       setLoading(false);
       submitting.current = false;
     }

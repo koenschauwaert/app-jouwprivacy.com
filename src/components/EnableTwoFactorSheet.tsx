@@ -3,11 +3,12 @@ import React, { useEffect, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import * as Clipboard from 'expo-clipboard';
 
-import { api, isApiClientError } from '@/api';
+import { api } from '@/api';
 import { useI18n } from '@/i18n/I18nProvider';
 import { TOTP_LENGTH } from '@/navigation/types';
 import { colors, radius, spacing, SUCCESS_FLASH_MS } from '@/theme';
 import { openAuthenticator } from '@/utils/links';
+import { refusalMessage } from '@/utils/refusalMessage';
 import { BottomSheet } from './BottomSheet';
 import { Button } from './Button';
 import { CodeInput } from './CodeInput';
@@ -87,11 +88,7 @@ function PasswordStep({ onBegun }: { onBegun: (secret: string, otpauthUrl: strin
       const { secret, otpauthUrl } = await api.beginTwoFactorEnable({ password });
       onBegun(secret, otpauthUrl);
     } catch (e) {
-      setError(
-        isApiClientError(e) && e.code === 'MFA_INVALID'
-          ? t('account.confirmPasswordInvalid')
-          : t('errors.generic'),
-      );
+      setError(refusalMessage(e, t, 'MFA_INVALID', t('account.confirmPasswordInvalid')));
       setLoading(false);
     }
   };
@@ -169,11 +166,7 @@ function SetupStep({
       setSuccess(true);
       flashRef.current = setTimeout(() => onConfirmed(recoveryCodes), SUCCESS_FLASH_MS);
     } catch (e) {
-      setError(
-        isApiClientError(e) && e.code === 'MFA_INVALID'
-          ? t('auth.invalidTotp')
-          : t('errors.generic'),
-      );
+      setError(refusalMessage(e, t, 'MFA_INVALID', t('auth.invalidTotp')));
       setLoading(false);
       submitting.current = false;
     }

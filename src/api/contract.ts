@@ -14,6 +14,9 @@ export type ApiErrorCode =
   | 'CONFIRMATION_REQUIRED'
   | 'INVALID_REQUEST'
   | 'NOT_FOUND'
+  // Too many wrong passwords or codes: blocked for an hour. Servers from before
+  // 2026-12 send RATE_LIMITED for it.
+  | 'LOGIN_LOCKED'
   | 'RATE_LIMITED'
   | 'UPSTREAM_UNAVAILABLE'
   | 'NETWORK';

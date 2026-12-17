@@ -29,6 +29,9 @@ export const nl = {
     verify: 'Verifiëren',
     invalidCredentials: 'E-mailadres of wachtwoord is onjuist.',
     invalidTotp: 'De verificatiecode is onjuist of verlopen.',
+    loginLocked:
+      'Te veel mislukte pogingen. Je kunt het over een uur opnieuw proberen. Eerder inloggen kan als je op de website een nieuw wachtwoord instelt.',
+    tooManyAttempts: 'Te veel pogingen. Probeer het over een kwartier opnieuw.',
     recoveryCode: 'Herstelcode',
     recoveryHint: 'Voer een van je eenmalige herstelcodes in (XXXXX-XXXXX).',
     invalidRecoveryCode: 'Deze herstelcode is onjuist of al gebruikt.',
@@ -285,6 +288,9 @@ export const en: Translations = {
     verify: 'Verify',
     invalidCredentials: 'Email or password is incorrect.',
     invalidTotp: 'The verification code is incorrect or expired.',
+    loginLocked:
+      'Too many failed attempts. You can try again in an hour. To log in sooner, set a new password on the website.',
+    tooManyAttempts: 'Too many attempts. Try again in a quarter of an hour.',
     recoveryCode: 'Recovery code',
     recoveryHint: 'Enter one of your one-time recovery codes (XXXXX-XXXXX).',
     invalidRecoveryCode: 'That recovery code is invalid or already used.',

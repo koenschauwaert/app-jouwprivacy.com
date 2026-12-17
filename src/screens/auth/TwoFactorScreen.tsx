@@ -2,7 +2,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
-import { api, isApiClientError } from '@/api';
+import { api } from '@/api';
 import {
   Button,
   CodeInput,
@@ -16,6 +16,7 @@ import { useI18n } from '@/i18n/I18nProvider';
 import { SUCCESS_FLASH_MS, spacing } from '@/theme';
 import { TOTP_LENGTH } from '@/navigation/types';
 import { isRecoveryCodeComplete, normalizeRecoveryCode } from '@/utils/recoveryCode';
+import { refusalMessage } from '@/utils/refusalMessage';
 
 interface TwoFactorScreenProps {
   /** Short-lived token issued by the login step, exchanged for a session. */
@@ -57,9 +58,7 @@ export function TwoFactorScreen({ mfaToken }: TwoFactorScreenProps) {
       setSuccess(true);
       flashRef.current = setTimeout(() => void completeLogin(session), SUCCESS_FLASH_MS);
     } catch (e) {
-      setError(
-        isApiClientError(e) && e.code === 'MFA_INVALID' ? invalidLabel : t('errors.generic'),
-      );
+      setError(refusalMessage(e, t, 'MFA_INVALID', invalidLabel));
       setLoading(false);
       submitting.current = false;
     }

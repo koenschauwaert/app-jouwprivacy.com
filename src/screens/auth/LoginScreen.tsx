@@ -2,11 +2,12 @@
 import React, { useState } from 'react';
 import { Image, StyleSheet, View } from 'react-native';
 
-import { api, isApiClientError } from '@/api';
+import { api } from '@/api';
 import { useAuth } from '@/auth/AuthContext';
 import { Button, GlassCard, LanguageToggle, Screen, Text, TextField } from '@/components';
 import { useI18n } from '@/i18n/I18nProvider';
 import { spacing } from '@/theme';
+import { refusalMessage } from '@/utils/refusalMessage';
 
 interface LoginScreenProps {
   /** Called with the MFA token when the account has 2FA and a second step is needed. */
@@ -37,11 +38,7 @@ export function LoginScreen({ onTwoFactorRequired }: LoginScreenProps) {
         await completeLogin(response.session);
       }
     } catch (e) {
-      setError(
-        isApiClientError(e) && e.code === 'INVALID_CREDENTIALS'
-          ? t('auth.invalidCredentials')
-          : t('errors.generic'),
-      );
+      setError(refusalMessage(e, t, 'INVALID_CREDENTIALS', t('auth.invalidCredentials')));
     } finally {
       setLoading(false);
     }
